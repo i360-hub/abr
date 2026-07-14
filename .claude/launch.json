@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "abr", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "--port", "4338", "--root", "/Users/admin/Documents/Websites/ABR/americas-best-realty-site"], "port": 4338 }
+  ]
+}
