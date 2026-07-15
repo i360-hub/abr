@@ -1,0 +1,52 @@
+# Push-to-deploy: every push to main builds the site and deploys it to the
+# existing Cloudflare Pages project, then smoke-checks the launch checklist
+# (staging noindexed, site up, canonical correct). Manual deploys via
+# `wrangler pages deploy` still work as an emergency path.
+#
+# Requires two org/repo secrets:
+#   CLOUDFLARE_API_TOKEN  — API token with "Cloudflare Pages: Edit"
+#   CLOUDFLARE_ACCOUNT_ID — ebde15c2b5b062431c1c983a9ffcb2ea
+
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name americas-best-realty
+
+      - name: Smoke-check launch checklist
+        run: |
+          sleep 10
+          BASE="https://americas-best-realty.pages.dev"
+
+          echo "1/3 staging must serve 200..."
+          curl -sf -o /tmp/page.html "$BASE/"
+
+          echo "2/3 staging must be noindexed..."
+          curl -s -D - -o /dev/null "$BASE/" | grep -i "x-robots-tag: noindex"
+
+          echo "3/3 canonical must point at production domain..."
+          grep -q 'rel="canonical" href="https://americasbestproperties.org/"' /tmp/page.html
+
+          echo "All checks passed."
