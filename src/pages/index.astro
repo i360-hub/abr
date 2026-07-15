@@ -35,8 +35,8 @@ const services = [
 ];
 
 const team = [
-  { name: "Diana Hilyard", role: "Broker & Owner", initials: "DH", text: "Diana leads the team. She loves helping people find home, sweet home." },
-  { name: "Larry Barrentine", role: "Agent · Hot Springs", initials: "LB", text: "Larry knows Hot Springs and all the towns nearby, inside and out." },
+  { name: "Diana Hilyard", role: "Broker & Owner", initials: "DH", photo: "/team/diana-hilyard.jpg", text: "Diana leads the team. She loves helping people find home, sweet home." },
+  { name: "Larry Barrentine", role: "Agent · Hot Springs", initials: "LB", photo: "/team/larry-barrentine.jpg", text: "Larry knows Hot Springs and all the towns nearby, inside and out." },
   { name: "Leslie Clark", role: "Agent", initials: "LC", text: "Leslie works hard for buyers and sellers, and makes it feel easy." },
 ];
 ---
@@ -181,7 +181,9 @@ const team = [
     <div class="team-grid">
       {team.map((t) => (
         <div class="member">
-          <div class="avatar">{t.initials}</div>
+          {t.photo
+            ? <img class="avatar avatar--photo" src={t.photo} alt={`Photo of ${t.name}`} width="82" height="82" loading="lazy" />
+            : <div class="avatar">{t.initials}</div>}
           <h3>{t.name}</h3>
           <p class="role">{t.role}</p>
           <p>{t.text}</p>
@@ -367,6 +369,7 @@ const team = [
     .avatar{width:82px;height:82px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;
       font-family:'Playfair Display',serif;font-size:28px;color:#1a1710;font-weight:700;
       background:radial-gradient(circle at 35% 30%,#f0e4cb,#d6a25c);border:2px solid var(--gold)}
+    .avatar--photo{display:block;object-fit:cover;background:none}
     .member h3{font-size:22px}
     .role{color:var(--copper);font-weight:600;font-size:14px;margin:4px 0 12px}
     .member p{color:var(--muted);font-size:15px}
