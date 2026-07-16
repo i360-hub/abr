@@ -66,6 +66,57 @@ const ogUrl = new URL(ogImage, Astro.site).toString();
   {showCta && <CTASection />}
   <Footer />
 
+  <!-- Sticky mobile lead bar (call + home-value lead magnet) -->
+  <nav class="mobile-bar" aria-label="Quick contact">
+    <a class="mb-call" href={`tel:${business.phoneHref}`}>📞 Call Now</a>
+    <a class="mb-lead" href="/sellers">Get My Free Home Value</a>
+  </nav>
+
+  <script is:inline>
+    // Scroll reveals (brief §8): fade + rise once, staggered within each parent.
+    // Deliberately NOT IntersectionObserver: a plain rAF-throttled position check
+    // can never strand content invisible if observation fails — reveals fail open.
+    (() => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const targets = document.querySelectorAll(
+        '.card, .photo-card, .step, .member, .plan, .checks, .section-head, .faq details, .split > *, .trust div, .empty, .lead-form'
+      );
+      const counts = new Map();
+      const pending = [];
+      targets.forEach((el) => {
+        if (el.closest('.hero')) return;
+        const parent = el.parentElement;
+        const i = counts.get(parent) ?? 0;
+        counts.set(parent, i + 1);
+        el.classList.add('reveal');
+        el.style.setProperty('--rd', `${Math.min(i, 5) * 70}ms`);
+        pending.push(el);
+      });
+      let ticking = false;
+      const check = () => {
+        ticking = false;
+        const limit = window.innerHeight * 0.92;
+        for (let i = pending.length - 1; i >= 0; i--) {
+          const r = pending[i].getBoundingClientRect();
+          if (r.top < limit && r.bottom > 0) {
+            pending[i].classList.add('in');
+            pending.splice(i, 1);
+          }
+        }
+        if (!pending.length) {
+          window.removeEventListener('scroll', onScroll);
+          window.removeEventListener('resize', onScroll);
+        }
+      };
+      const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(check); } };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      check();
+      // Failsafe: whatever hasn't revealed after 6s becomes visible no matter what.
+      setTimeout(() => pending.splice(0).forEach((el) => el.classList.add('in')), 6000);
+    })();
+  </script>
+
   <script is:inline>
     // Shared lead-form handler (all .lead-form). Uses Web3Forms when an
     // access_key is present; otherwise shows a demo success message.

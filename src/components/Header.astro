@@ -4,8 +4,9 @@ import { business, navPrimary } from '../data/business';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const links = navPrimary.filter((l) => l.built);
+const isHome = path === '/';
 ---
-<header class="nav">
+<header class={`nav ${isHome ? 'nav--overlay' : ''}`} data-home={isHome ? '1' : undefined}>
   <a class="brand" href="/" aria-label={`${business.name} home`}>
     <Logo />
     <span class="brand-name">America's Best Realty</span>
@@ -28,6 +29,13 @@ const links = navPrimary.filter((l) => l.built);
         const open = menu.classList.toggle('open');
         btn.setAttribute('aria-expanded', String(open));
       });
+    }
+    // Solidify the nav once the visitor scrolls (home starts translucent over the hero).
+    const nav = document.querySelector('.nav');
+    if (nav) {
+      const onScroll = () => nav.classList.toggle('nav--scrolled', window.scrollY > 40);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
     }
   })();
 </script>

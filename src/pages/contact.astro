@@ -25,6 +25,14 @@ import { business, fullAddress } from '../data/business';
           <li><span>✉️</span><a href={`mailto:${business.email}`}>{business.email}</a></li>
           <li><span>📍</span>{fullAddress}</li>
         </ul>
+        <div class="agent-strip">
+          <div class="faces">
+            <img src="/team/diana-hilyard.jpg" alt="Diana Hilyard" width="46" height="46" loading="lazy" />
+            <img src="/team/larry-barrentine.jpg" alt="Larry Barrentine" width="46" height="46" loading="lazy" />
+            <span class="face-badge" aria-hidden="true">LC</span>
+          </div>
+          <p><strong>A real agent reads every message.</strong> Diana, Larry, and Leslie reply personally — no call centers, no bots.</p>
+        </div>
         <!-- TODO [CONFIRM]: map embed preference + geo coordinates for Bryant office. -->
       </div>
       <LeadForm variant="agent" />

@@ -20,7 +20,7 @@ const faqs = [
   description="Ready to sell your home or land in Central Arkansas? America's Best Realty prices it right and markets it well. Get a free home value review today."
   breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Sell', path: '/sellers' }]}
 >
-  <section class="page-hero">
+  <section class="page-hero page-hero--kitchen">
     <p class="eyebrow">Sellers</p>
     <h1>Sell Your Home or Land With Confidence</h1>
     <p class="answer">America's Best Realty helps you sell homes, land, and investment property across Central Arkansas. We price your property right, market it well, and guide you from listing to closing.</p>
@@ -38,9 +38,21 @@ const faqs = [
   </section>
 
   <section class="section bg-paper2">
-    <div class="section-head"><p class="kicker">Get Started</p><h2>Get a Free Home Value Review</h2></div>
+    <div class="section-head">
+      <p class="kicker">Get Started</p>
+      <span class="script-accent" aria-hidden="true">what's my home worth?</span>
+      <h2>Get a Free Home Value Review</h2>
+      <p class="sub">Free, no pressure, and based on real local sales — not a computer guess.</p>
+    </div>
     <div style="max-width:640px;margin:0 auto">
       <LeadForm variant="sell" />
+      <div class="agent-strip">
+        <div class="faces">
+          <img src="/team/diana-hilyard.jpg" alt="Diana Hilyard" width="46" height="46" loading="lazy" />
+          <img src="/team/larry-barrentine.jpg" alt="Larry Barrentine" width="46" height="46" loading="lazy" />
+        </div>
+        <p><strong>Your review comes from a real local agent</strong> — Diana or Larry will look at recent sales near you and call you back.</p>
+      </div>
     </div>
   </section>
 
