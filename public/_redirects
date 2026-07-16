@@ -1,0 +1,13 @@
+# Old Duda URLs → new Astro routes (Cloudflare Pages format: /old /new 301).
+/list-with-us                   /about                  301
+/our-listings                   /listings               301
+/single-family-rentals          /rentals                301
+/manufactured-home-floorplans   /manufactured-homes     301
+/Hot-Springs-Attractions        /hot-springs-area       301
+/ATTRACTIONS                    /hot-springs-area        301
+
+# Community + agent slugs. Detail pages (/communities/[slug], /team/[slug]) are
+# Phase 2/3 — point to the index/about pages until those exist, then repoint.
+/caddo-valley                   /communities            301
+/diana-marie                    /about                  301
+/larry-barrentine               /about                  301

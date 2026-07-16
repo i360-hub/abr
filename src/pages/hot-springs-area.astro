@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const things = [
+  { icon: '🌲', h: 'Garvan Woodland Gardens & Anthony Chapel', p: 'Walk the trails and see the open-air chapel in the woods.' },
+  { icon: '🎣', h: 'Fishing', p: 'Cast a line for bass and crappie on the local lakes.' },
+  { icon: '🛶', h: 'Kayaking on Lake Hamilton', p: 'Paddle at sunset on calm water.' },
+  { icon: '🥾', h: 'Northwoods Trails', p: 'One of many trails for hiking and mountain biking.' },
+];
+---
+<BaseLayout
+  title="Living Near Hot Springs, AR | America's Best Realty"
+  description="Thinking of living near Hot Springs, Arkansas? Explore lakes, trails, and things to do — and find homes and land with America's Best Realty."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Hot Springs Area', path: '/hot-springs-area' }]}
+>
+  <section class="page-hero">
+    <p class="eyebrow">Hot Springs Area</p>
+    <h1>Living Near Hot Springs, Arkansas</h1>
+    <p class="answer">Hot Springs, Arkansas is known for its healing waters, history, and food — and it's also a gateway to the outdoors. If you want lake life and mountain trails close to home, this area is hard to beat.</p>
+  </section>
+
+  <section class="section bg-paper">
+    <div class="prose" style="max-width:780px;margin:0 auto;text-align:center">
+      <p>The Ouachita Mountains wrap around Hot Springs. You can hike shaded forest trails, kayak or paddleboard on Lake Hamilton, and fish for bass and crappie in nearby lakes. Prefer a slower day? Picnic by a creek or take in the view from Hot Springs Mountain Tower.</p>
+    </div>
+  </section>
+
+  <section class="section bg-paper2">
+    <div class="section-head"><p class="kicker">Things to Do</p><h2>Life Around Hot Springs</h2></div>
+    <div class="cards cols-4">
+      {things.map((t) => (
+        <div class="card"><div class="card-icon">{t.icon}</div><h3>{t.h}</h3><p>{t.p}</p></div>
+      ))}
+    </div>
+    <p style="text-align:center;margin-top:30px">
+      <a class="btn btn-gold" href="/listings">See Homes &amp; Land Near Hot Springs</a>
+    </p>
+  </section>
+</BaseLayout>

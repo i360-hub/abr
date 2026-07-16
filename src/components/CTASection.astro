@@ -1,0 +1,12 @@
+---
+// Reusable contact CTA band (brief §6.14) — bottom of most pages.
+import { business } from '../data/business';
+---
+<section class="cta-band">
+  <h2>Ready to Buy, Sell, Build, or Rent?</h2>
+  <p>Talk to a real person who knows Central Arkansas. We'll help you take the next step.</p>
+  <div class="btns">
+    <a class="btn btn-gold" href={`tel:${business.phoneHref}`}>Call {business.phoneDisplay}</a>
+    <a class="btn btn-ghost" href="/contact">Contact an Agent</a>
+  </div>
+</section>

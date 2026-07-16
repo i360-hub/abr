@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Faq from '../components/Faq.astro';
+
+// TODO [CONFIRM]: full current agent roster — old site metadata also mentioned
+// "Laura Osborne" and "Sandi Cook." Confirm before launch. Team profile pages
+// (/team/[slug]) are Phase 3; buttons point to /contact until then.
+const team = [
+  { name: 'Diana Hilyard', role: 'Principal Broker', photo: '/team/diana-hilyard.jpg', text: 'Diana leads the team. She loves helping people find home, sweet home.' },
+  { name: 'Larry Barrentine', role: 'Sales Agent', photo: '/team/larry-barrentine.jpg', text: 'Larry knows Hot Springs and all the towns nearby, inside and out. Homesnap Top 15% — 2022 Top Agent Award.' },
+  { name: 'Leslie Clark', role: 'Broker Assistant', initials: 'LC', text: 'Leslie works hard for buyers and sellers, and makes it feel easy.' },
+];
+
+const why = [
+  { h: 'Local knowledge', p: 'We know Central Arkansas neighborhoods, schools, and land.' },
+  { h: 'New-build experience', p: 'We guide you through builder contracts and the whole build.' },
+  { h: 'Straight answers', p: 'We tell you what we\'d tell our own family.' },
+];
+
+const faqs = [
+  { q: 'What kind of properties do you handle?', a: 'New and resale homes, land, new construction, manufactured homes, and commercial and investment property.' },
+  { q: 'Do I need an agent to buy a new-construction home?', a: 'It helps. We represent your interests, review the contract, and watch the build for you — usually at no cost to the buyer.' },
+  { q: 'How do I reach an agent?', a: 'Call 501-231-2359 or use our contact form and we\'ll reach out soon.' },
+];
+---
+<BaseLayout
+  title="About America's Best Realty | Central Arkansas Real Estate"
+  description="Meet America's Best Realty — a faith-based real estate team in Bryant, AR serving Central Arkansas and Hot Springs. Buy, sell, and build with confidence."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }]}
+>
+  <section class="page-hero">
+    <p class="eyebrow">About Us</p>
+    <h1>About America's Best Realty</h1>
+    <p class="answer">America's Best Realty is a full-service real estate company in Bryant, Arkansas. We market, list, and sell new and resale homes, residential communities, land, and commercial and investment property.</p>
+  </section>
+
+  <section class="section bg-paper">
+    <div class="prose" style="max-width:780px;margin:0 auto;text-align:center">
+      <p>We help people buy, sell, and build across Central Arkansas and Hot Springs. Our work covers new and resale homes, neighborhoods, raw land, and commercial and investment property.</p>
+      <p>We care about our families, our clients, and our community. We built this company on faith, and we hold to a simple standard: treat people with honesty, do smart work, and act with integrity every time.</p>
+    </div>
+  </section>
+
+  <section class="section bg-paper2">
+    <div class="section-head"><p class="kicker">Our Team</p><h2>Meet the People Who Help</h2></div>
+    <div class="team-grid">
+      {team.map((t) => (
+        <div class="member">
+          {t.photo
+            ? <img class="avatar avatar--photo" src={t.photo} alt={`Photo of ${t.name}`} width="82" height="82" loading="lazy" />
+            : <div class="avatar">{t.initials}</div>}
+          <h3>{t.name}</h3>
+          <p class="role">{t.role}</p>
+          <p>{t.text}</p>
+          <a class="link-arrow" href="/contact">Contact {t.name.split(' ')[0]} →</a>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section bg-paper">
+    <div class="section-head"><p class="kicker">Why Work With Us</p><h2>Real Help, Real Results</h2></div>
+    <div class="cards">
+      {why.map((w) => (
+        <div class="card"><h3>{w.h}</h3><p>{w.p}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <Faq items={faqs} heading="About Our Company" />
+</BaseLayout>

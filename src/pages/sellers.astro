@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Faq from '../components/Faq.astro';
+import LeadForm from '../components/LeadForm.astro';
+
+const steps = [
+  { n: '1', h: 'Tell us about your property', p: 'Share a few details using the form below.' },
+  { n: '2', h: 'Get a pricing review', p: 'We study recent local sales and give you a real number.' },
+  { n: '3', h: 'List and sell', p: 'We market your property and walk you through every offer.' },
+];
+
+const faqs = [
+  { q: 'How do you decide my home\'s price?', a: 'We compare recent sales of similar homes near you and factor in your home\'s condition and features.' },
+  { q: 'What does it cost to list with you?', a: 'Commission is agreed up front before you list.' },
+  { q: 'Do you sell land and commercial property?', a: 'Yes. We list lots, acreage, and commercial and investment property.' },
+];
+---
+<BaseLayout
+  title="Sell Your Home in Central Arkansas | America's Best Realty"
+  description="Ready to sell your home or land in Central Arkansas? America's Best Realty prices it right and markets it well. Get a free home value review today."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Sell', path: '/sellers' }]}
+>
+  <section class="page-hero">
+    <p class="eyebrow">Sellers</p>
+    <h1>Sell Your Home or Land With Confidence</h1>
+    <p class="answer">America's Best Realty helps you sell homes, land, and investment property across Central Arkansas. We price your property right, market it well, and guide you from listing to closing.</p>
+  </section>
+
+  <section class="section bg-paper">
+    <div class="prose" style="max-width:760px;margin:0 auto 40px;text-align:center">
+      <p>Selling should feel clear, not stressful. We start with an honest look at your property and your goals. Then we set a smart price, market your home where buyers are looking, and handle the details. You'll always know what's happening and what comes next.</p>
+    </div>
+    <div class="steps">
+      {steps.map((s) => (
+        <div class="step"><div class="step-num">{s.n}</div><h3>{s.h}</h3><p>{s.p}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section bg-paper2">
+    <div class="section-head"><p class="kicker">Get Started</p><h2>Get a Free Home Value Review</h2></div>
+    <div style="max-width:640px;margin:0 auto">
+      <LeadForm variant="sell" />
+    </div>
+  </section>
+
+  <Faq items={faqs} heading="Selling Questions" />
+</BaseLayout>

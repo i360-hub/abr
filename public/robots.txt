@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://americasbestproperties.org/sitemap-index.xml

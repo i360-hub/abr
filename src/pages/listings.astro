@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+// Real listings only — never placeholder properties (brief §3.3/§6.4).
+// Collection is empty in Phase 1, so the empty-state CTA shows.
+const listings = await getCollection('listings');
+const badge = { available: 'Available', 'coming-soon': 'Coming Soon', 'under-contract': 'Under Contract', sold: 'Sold' };
+---
+<BaseLayout
+  title="Homes & Land for Sale in Central Arkansas | America's Best Realty"
+  description="Browse homes, land, and new construction for sale in Central Arkansas and Hot Springs. Find your next property with America's Best Realty."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Buy', path: '/listings' }]}
+>
+  <section class="page-hero">
+    <p class="eyebrow">Buy</p>
+    <h1>Homes &amp; Land for Sale</h1>
+    <p class="answer">Browse current homes, land, and new construction for sale across Central Arkansas and the Hot Springs area. New properties are added often, so check back or ask us what's coming.</p>
+  </section>
+
+  <section class="section bg-paper">
+    {listings.length ? (
+      <div class="cards">
+        {listings.map((l) => (
+          <a class="card" href={`/listings/${l.slug}`}>
+            <span class="badge">{badge[l.data.status]}</span>
+            <h3 style="margin-top:12px">{l.data.title}</h3>
+            <p>{l.data.city}, {l.data.state}{l.data.acreage ? ` · ${l.data.acreage} ac` : ''}{l.data.beds ? ` · ${l.data.beds} bd` : ''}</p>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <div class="empty">
+        <p>New listings are on the way. Tell us what you're looking for and we'll send matches first.</p>
+        <a class="btn btn-gold" href="/contact">Tell Us What You Want</a>
+      </div>
+    )}
+  </section>
+</BaseLayout>

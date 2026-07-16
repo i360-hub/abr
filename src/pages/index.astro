@@ -1,417 +1,130 @@
 ---
-// America's Best Realty — one-page brochure site
-// Simple, friendly copy (about a 6th-grade reading level).
-
-const logo = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="America's Best Realty logo">
-<defs>
-<style>@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400&display=swap');.script{font-family:'Great Vibes',cursive}.caps{font-family:'Montserrat',sans-serif;font-weight:300}</style>
-<linearGradient id="gold" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#B87333"/><stop offset="35%" stop-color="#D6A25C"/><stop offset="60%" stop-color="#E9D693"/><stop offset="100%" stop-color="#EBF0AE"/></linearGradient>
-<radialGradient id="bg" cx="50%" cy="42%" r="70%"><stop offset="0%" stop-color="#20201a"/><stop offset="100%" stop-color="#121210"/></radialGradient>
-</defs>
-<circle cx="300" cy="300" r="300" fill="url(#bg)"/>
-<circle cx="300" cy="300" r="288" fill="none" stroke="url(#gold)" stroke-width="3"/>
-<circle cx="300" cy="300" r="277" fill="none" stroke="url(#gold)" stroke-width="7"/>
-<g fill="none" stroke="url(#gold)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
-<path d="M232 150 L300 104 L368 150"/><path d="M250 138 L250 118 L262 118 L262 130"/>
-<path d="M244 150 L244 214 L356 214 L356 150"/><path d="M290 214 L290 176 L310 176 L310 214"/>
-<circle cx="305" cy="196" r="2.4" fill="url(#gold)" stroke="none"/>
-<rect x="258" y="162" width="16" height="16" rx="2"/><rect x="326" y="162" width="16" height="16" rx="2"/>
-<rect x="258" y="190" width="16" height="16" rx="2"/><rect x="326" y="190" width="16" height="16" rx="2"/>
-<circle cx="386" cy="150" r="15"/><path d="M386 165 L386 214"/><path d="M228 214 L398 214"/></g>
-<g fill="url(#gold)" text-anchor="middle">
-<text class="script" x="300" y="300" font-size="92">America's</text>
-<text class="script" x="300" y="384" font-size="98">Best</text>
-<text class="script" x="300" y="474" font-size="104">Realty</text></g>
-<text class="caps" x="300" y="524" text-anchor="middle" font-size="27" letter-spacing="11" fill="url(#gold)">DREAM BIG</text>
-</svg>`;
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Faq from '../components/Faq.astro';
 
 const services = [
-  { icon: "🔑", title: "Buy a Home", text: "We help you find the right home for your family and your budget." },
-  { icon: "🏷️", title: "Sell Your Home", text: "We price it right and get it seen, so it sells for a fair price." },
-  { icon: "🔨", title: "Build New", text: "Want a brand-new home? We help you build it from the ground up." },
-  { icon: "🌳", title: "Land for Sale", text: "Looking for land? We have lots, acres, and country spots to pick from." },
-  { icon: "🏡", title: "Manufactured Homes", text: "Great homes at a great price, with land-and-home deals too." },
-  { icon: "🤝", title: "Free Advice", text: "Not sure where to start? Ask us. The first talk is always free." },
+  { icon: '🏡', title: 'Buy a Home or Land', text: 'New homes, acreage, and rural property across Central Arkansas.', cta: 'See Listings', href: '/listings' },
+  { icon: '🔨', title: 'New Construction', text: 'Custom and semi-custom homes built with trusted local builders.', cta: 'Explore New Builds', href: '/new-construction' },
+  { icon: '🏘️', title: 'Manufactured Homes', text: 'New and used homes, plus land-and-home packages, statewide.', cta: 'View Options', href: '/manufactured-homes' },
+  { icon: '🔑', title: 'Rentals — Coming Soon', text: 'Single-family rentals are on the way. Join the list.', cta: 'Get Notified', href: '/rentals' },
 ];
 
-const team = [
-  { name: "Diana Hilyard", role: "Broker & Owner", initials: "DH", photo: "/team/diana-hilyard.jpg", text: "Diana leads the team. She loves helping people find home, sweet home." },
-  { name: "Larry Barrentine", role: "Agent · Hot Springs", initials: "LB", photo: "/team/larry-barrentine.jpg", text: "Larry knows Hot Springs and all the towns nearby, inside and out." },
-  { name: "Leslie Clark", role: "Agent", initials: "LC", text: "Leslie works hard for buyers and sellers, and makes it feel easy." },
+const communities = [
+  { name: 'Caddo Valley', hook: '"Gateway to DeGray Lake." 1.5–4 acre lots near I-30.', img: '/images/community-caddo.jpg' },
+  { name: 'Perryville', hook: 'New Champion manufactured home on about 2 acres.', img: '/images/community-perryville.jpg' },
+  { name: 'Diamondhead', hook: 'Gated community with golf and lake access.', img: '/images/community-diamondhead.jpg' },
+];
+
+const faqs = [
+  { q: 'Where is America\'s Best Realty located?', a: 'We\'re at 25898 I-30 North, Bryant, AR 72022. Call us at 501-231-2359.' },
+  { q: 'What areas do you serve?', a: 'We serve Central Arkansas and the Hot Springs area. We also sell manufactured homes across Arkansas.' },
+  { q: 'Do you help with new construction?', a: 'Yes. We represent buyers and builders on spec homes, custom builds, lot sales, and new developments.' },
+  { q: 'Do you sell land?', a: 'Yes. We sell lots and acreage, including rural land for custom homes and manufactured homes.' },
 ];
 ---
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>America's Best Realty — Homes in Central Arkansas</title>
-  <meta name="description" content="America's Best Realty helps you buy, sell, and build homes in Central Arkansas and Hot Springs. Local, family-owned, and here to help. Dream Big." />
-  <link rel="canonical" href={Astro.site} />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="America's Best Realty — Homes in Central Arkansas" />
-  <meta property="og:description" content="Buy, sell, and build homes in Central Arkansas and Hot Springs. Local, family-owned, and here to help. Dream Big." />
-  <meta property="og:url" content={Astro.site} />
-  <link rel="icon" href="/logo.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
-</head>
-<body>
-
-  <!-- NAV -->
-  <header class="nav" id="top">
-    <a class="brand" href="#top">
-      <span class="brand-mark" set:html={logo}></span>
-      <span class="brand-name">America's Best Realty</span>
-    </a>
-    <nav class="links">
-      <a href="#about">About</a>
-      <a href="#services">What We Do</a>
-      <a href="#homes">New Homes</a>
-      <a href="#team">Our Team</a>
-      <a class="nav-cta" href="#contact">Contact</a>
-    </nav>
-  </header>
-
+<BaseLayout
+  title="Central Arkansas Real Estate | America's Best Realty"
+  description="Buy, sell, or build in Central Arkansas and Hot Springs. America's Best Realty helps with new homes, land, and manufactured homes. Call 501-231-2359."
+  isHome={true}
+>
   <!-- HERO -->
   <section class="hero">
-    <div class="hero-glow"></div>
+    <img class="hero-bg" src="/images/hero-home.jpg" alt="Luxury craftsman home at dusk in Central Arkansas" fetchpriority="high" width="1376" height="768" />
+    <div class="hero-scrim"></div>
     <div class="hero-inner">
-      <span class="hero-mark" set:html={logo}></span>
       <p class="eyebrow">Central Arkansas · Hot Springs</p>
-      <h1>Find a Home<br />You Will Love</h1>
-      <p class="lede">We help you buy, sell, and build homes. We are local. We are family-owned. And we are here for you. Big dreams start right here.</p>
+      <h1 class="script">Full-Service Real Estate<br />Across Central Arkansas</h1>
+      <p class="lede">We help buyers, sellers, builders, and investors find the right property — with honest advice and real results.</p>
       <div class="hero-btns">
-        <a class="btn btn-gold" href="#contact">Talk to Us</a>
-        <a class="btn btn-ghost" href="#services">See What We Do</a>
+        <a class="btn btn-gold" href="/listings">Browse Homes &amp; Land</a>
+        <a class="btn btn-ghost" href="/contact">Talk to an Agent</a>
       </div>
     </div>
   </section>
 
-  <!-- TRUST BAR -->
+  <!-- DIRECT ANSWER + trust -->
+  <section class="section bg-paper">
+    <p class="answer">America's Best Realty is a Central Arkansas real estate company based in Bryant, AR. We sell new construction homes, land and acreage, and new or used manufactured homes. We serve the Hot Springs area and offer manufactured-home sales across Arkansas.</p>
+  </section>
   <section class="trust">
     <div><strong>Family-Owned</strong><span>People you can trust</span></div>
-    <div><strong>Central Arkansas</strong><span>Bryant · Benton · Hot Springs</span></div>
+    <div><strong>Central Arkansas</strong><span>Bryant · Hot Springs</span></div>
     <div><strong>Buy · Sell · Build</strong><span>Homes, land &amp; new builds</span></div>
     <div><strong>Faith &amp; Family</strong><span>The heart of our work</span></div>
   </section>
 
-  <!-- ABOUT -->
-  <section class="about" id="about">
-    <div class="section-head">
-      <p class="kicker">Welcome</p>
-      <h2>Home Starts With Us</h2>
-    </div>
-    <div class="about-grid">
-      <div class="about-text">
-        <p>We are a local, family-run team. We live here too. We know the towns, the roads, and the schools.</p>
-        <p>Buying or selling a home can feel hard. We make it feel easy. We speak plain and we tell the truth. We answer your calls and we keep our word.</p>
-        <p>Whether you want your first home, a bigger home, or a brand-new build, we walk with you every step. When you win, we win.</p>
-        <a class="link-arrow" href="#contact">Let's talk about your move →</a>
-      </div>
-      <ul class="about-checks">
-        <li>Honest and easy to reach</li>
-        <li>We know Central Arkansas</li>
-        <li>Homes, land, and new builds</li>
-        <li>Help for buyers and sellers</li>
-        <li>No pushy sales, ever</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- SERVICES -->
-  <section class="services" id="services">
+  <!-- WHAT WE DO -->
+  <section class="section bg-paper2">
     <div class="section-head">
       <p class="kicker">What We Do</p>
       <h2>Ways We Can Help</h2>
     </div>
-    <div class="cards">
+    <div class="cards cols-4">
       {services.map((s) => (
         <div class="card">
           <div class="card-icon">{s.icon}</div>
           <h3>{s.title}</h3>
           <p>{s.text}</p>
+          <a class="link-arrow" href={s.href}>{s.cta} →</a>
         </div>
       ))}
     </div>
   </section>
 
-  <!-- FEATURED HOMES -->
-  <section class="homes" id="homes">
-    <div class="homes-inner">
-      <div class="section-head light">
-        <p class="kicker">New Homes</p>
-        <h2>Winans Hills Patio Homes</h2>
-        <p class="homes-sub">Brand-new homes in Hot Springs. One floor, easy living, and low upkeep. A great fit for anyone who wants a fresh start.</p>
-      </div>
-      <div class="plan-grid">
-        <div class="plan">
-          <div class="plan-tag">Plan A</div>
-          <h3>The Ouachita</h3>
-          <p class="plan-spec">1,026 sq ft · 2 bed · 2 bath</p>
-          <p>A cozy, smart home that is easy to care for. Perfect for a small family or downsizing.</p>
-          <a class="link-arrow" href="#contact">Ask about this home →</a>
+  <!-- NEW CONSTRUCTION FOCUS -->
+  <section class="section bg-dark">
+    <div class="split">
+      <div>
+        <p class="kicker" style="color:var(--gold-lt)">New Construction</p>
+        <h2 style="color:#fff;font-size:clamp(26px,3.6vw,38px)">We Know New Construction</h2>
+        <div class="prose" style="margin-top:14px;color:#d9d1c1">
+          <p>We work side by side with builders and developers, and we represent both buyers and builders. That covers spec homes, semi-custom builds, lot sales, and full residential developments.</p>
+          <p>From the first plan to closing day, we keep the process clear and simple.</p>
         </div>
-        <div class="plan">
-          <div class="plan-tag">Plan B</div>
-          <h3>The Ravenwood</h3>
-          <p class="plan-spec">1,103 sq ft · New build</p>
-          <p>A little more room to grow, with a bright, open feel. Come see it for yourself.</p>
-          <a class="link-arrow" href="#contact">Ask about this home →</a>
-        </div>
+        <a class="btn btn-gold" href="/new-construction" style="margin-top:10px">Start Your Build</a>
       </div>
+      <ul class="checks">
+        <li>Spec &amp; semi-custom homes</li>
+        <li>Lot sales &amp; developments</li>
+        <li>Builder contract review</li>
+        <li>We watch the build for you</li>
+      </ul>
     </div>
   </section>
 
-  <!-- QUOTE -->
-  <section class="quote">
-    <p class="quote-mark">“</p>
-    <blockquote>They helped us sell our house and find a new one. It was so easy. They really care about people.</blockquote>
-    <p class="quote-by">— A Happy Home Seller</p>
-  </section>
-
-  <!-- TEAM -->
-  <section class="team" id="team">
+  <!-- WHO WE ARE -->
+  <section class="section bg-paper">
     <div class="section-head">
-      <p class="kicker">Our Team</p>
-      <h2>Meet the People Who Help</h2>
+      <p class="kicker">Who We Are</p>
+      <h2>Home Starts With Us</h2>
     </div>
-    <div class="team-grid">
-      {team.map((t) => (
-        <div class="member">
-          {t.photo
-            ? <img class="avatar avatar--photo" src={t.photo} alt={`Photo of ${t.name}`} width="82" height="82" loading="lazy" />
-            : <div class="avatar">{t.initials}</div>}
-          <h3>{t.name}</h3>
-          <p class="role">{t.role}</p>
-          <p>{t.text}</p>
-        </div>
+    <div class="prose" style="max-width:780px;margin:0 auto;text-align:center">
+      <p>America's Best Realty serves buyers, sellers, builders, and investors. Our inventory includes new construction, manufactured homes, acreage, and both city and rural property. We're based in Bryant and work throughout Central Arkansas and Hot Springs, with manufactured-home sales available statewide.</p>
+      <p>We built this company on faith, integrity, and real care for the people we serve.</p>
+      <a class="link-arrow" href="/about">Meet Our Team →</a>
+    </div>
+  </section>
+
+  <!-- FEATURED COMMUNITIES -->
+  <section class="section bg-paper2">
+    <div class="section-head">
+      <p class="kicker">Featured Communities</p>
+      <h2>Places We Represent</h2>
+    </div>
+    <div class="cards">
+      {communities.map((c) => (
+        <a class="photo-card" href="/communities">
+          <img src={c.img} alt={`${c.name} — America's Best Realty`} loading="lazy" width="800" height="600" />
+          <div class="body">
+            <h3>{c.name}</h3>
+            <p>{c.hook}</p>
+            <span class="link-arrow">View Community →</span>
+          </div>
+        </a>
       ))}
     </div>
+    <p style="text-align:center;margin-top:28px"><a class="btn btn-outline" href="/communities">See All Communities</a></p>
   </section>
 
-  <!-- CONTACT -->
-  <section class="contact" id="contact">
-    <div class="contact-grid">
-      <div class="contact-info">
-        <p class="kicker">Get in Touch</p>
-        <h2>Let's Find Your Home</h2>
-        <p class="contact-lede">Send us a note. We will call you back fast. There is no cost and no pressure — just help.</p>
-        <ul class="contact-list">
-          <li><span>📞</span><a href="tel:15012312359">(501) 231-2359</a></li>
-          <li><span>📍</span>17724 I-30 North, Benton, AR 72019</li>
-          <li><span>🕘</span>Open now · We reply fast</li>
-        </ul>
-      </div>
-      <form class="contact-form" id="leadForm" novalidate>
-        <div class="field">
-          <label for="name">Your Name</label>
-          <input id="name" name="name" type="text" placeholder="First and last name" required />
-        </div>
-        <div class="field-row">
-          <div class="field">
-            <label for="phone">Phone</label>
-            <input id="phone" name="phone" type="tel" placeholder="(501) 555-1234" required />
-          </div>
-          <div class="field">
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" placeholder="you@email.com" />
-          </div>
-        </div>
-        <div class="field">
-          <label for="message">How can we help?</label>
-          <textarea id="message" name="message" rows="4" placeholder="I want to buy, sell, or build a home..."></textarea>
-        </div>
-        <button type="submit" class="btn btn-gold btn-full">Send My Message</button>
-        <p class="form-note">We keep your info private. We never share it.</p>
-        <div class="form-success" id="formSuccess" hidden>
-          <strong>Thank you! 🎉</strong> We got your note and will call you back soon.
-        </div>
-      </form>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <span class="footer-mark" set:html={logo}></span>
-    <p class="footer-tag">Dream Big</p>
-    <p class="footer-lines">America's Best Realty · Benton &amp; Bryant, Arkansas · (501) 231-2359</p>
-    <p class="footer-fine">© 2026 America's Best Realty. All rights reserved. · Site by Impact360Media</p>
-  </footer>
-
-  <script is:inline>
-    const form = document.getElementById('leadForm');
-    if (form) {
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        const name = document.getElementById('name');
-        const phone = document.getElementById('phone');
-        if (!name.value.trim() || !phone.value.trim()) {
-          if (!name.value.trim()) name.focus();
-          else phone.focus();
-          return;
-        }
-        document.getElementById('formSuccess').hidden = false;
-        form.querySelector('button').textContent = 'Message Sent ✓';
-        form.querySelector('button').disabled = true;
-      });
-    }
-  </script>
-
-  <style is:global>
-    :root{
-      --ink:#141210; --ink2:#1c1913; --ink3:#262117;
-      --copper:#B87333; --gold:#D6A25C; --gold-lt:#E9D693; --cream:#EBF0AE;
-      --paper:#FBF8F0; --paper2:#F2EADB; --line:#e6dcc4;
-      --text:#2c2820; --muted:#6a6255;
-    }
-    *{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth}
-    body{font-family:'Poppins',system-ui,sans-serif;color:var(--text);background:var(--paper);line-height:1.6;overflow-x:hidden}
-    h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600;line-height:1.15;color:var(--ink)}
-    a{color:inherit;text-decoration:none}
-    section{padding:84px 22px}
-    .section-head{max-width:760px;margin:0 auto 44px;text-align:center}
-    .kicker{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--copper);font-weight:600;margin-bottom:10px}
-    .section-head h2{font-size:clamp(28px,4vw,42px)}
-    .section-head.light .kicker{color:var(--gold-lt)}
-    .section-head.light h2{color:#fff}
-
-    /* NAV */
-    .nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
-      padding:12px 26px;background:rgba(20,18,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(230,220,196,.14)}
-    .brand{display:flex;align-items:center;gap:12px}
-    .brand-mark{width:42px;height:42px;display:block}
-    .brand-mark svg{width:100%;height:100%;display:block}
-    .brand-name{font-family:'Playfair Display',serif;color:var(--cream);font-size:18px;font-weight:600;letter-spacing:.3px}
-    .links{display:flex;align-items:center;gap:26px}
-    .links a{color:#e9e2d2;font-size:14px;font-weight:400}
-    .links a:hover{color:var(--gold-lt)}
-    .nav-cta{padding:9px 20px;border-radius:30px;background:linear-gradient(100deg,var(--copper),var(--gold-lt));color:#1a1710!important;font-weight:600}
-
-    /* HERO */
-    .hero{position:relative;min-height:92vh;display:flex;align-items:center;justify-content:center;text-align:center;
-      background:radial-gradient(1200px 600px at 50% -10%, #2a251b 0%, var(--ink2) 45%, var(--ink) 100%);padding:80px 22px;overflow:hidden}
-    .hero-glow{position:absolute;inset:0;background:
-      radial-gradient(600px 300px at 80% 20%, rgba(214,162,92,.14), transparent 60%),
-      radial-gradient(500px 300px at 15% 80%, rgba(235,240,174,.10), transparent 60%)}
-    .hero-inner{position:relative;max-width:760px}
-    .hero-mark{width:132px;height:132px;display:inline-block;margin-bottom:26px;filter:drop-shadow(0 10px 30px rgba(0,0,0,.5))}
-    .hero-mark svg{width:100%;height:100%}
-    .eyebrow{color:var(--gold-lt);letter-spacing:4px;text-transform:uppercase;font-size:13px;font-weight:500;margin-bottom:14px}
-    .hero h1{color:#fff;font-size:clamp(40px,7vw,74px);font-weight:700;letter-spacing:.5px}
-    .hero .lede{color:#e7e0d0;font-size:clamp(16px,2.2vw,20px);max-width:600px;margin:22px auto 32px}
-    .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-    .btn{display:inline-block;padding:15px 34px;border-radius:34px;font-weight:600;font-size:15px;transition:transform .15s ease,box-shadow .15s ease;cursor:pointer;border:none}
-    .btn:hover{transform:translateY(-2px)}
-    .btn-gold{background:linear-gradient(100deg,var(--copper),var(--gold-lt));color:#1a1710;box-shadow:0 10px 26px rgba(184,115,51,.4)}
-    .btn-ghost{background:transparent;color:#f3ecdd;border:1.5px solid rgba(235,240,174,.5)}
-    .btn-ghost:hover{border-color:var(--gold-lt);color:#fff}
-    .btn-full{width:100%;text-align:center}
-
-    /* TRUST */
-    .trust{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1080px;margin:0 auto;padding:34px 22px;
-      background:var(--ink3);color:#f3ecdd;border-radius:0}
-    .trust{background:var(--ink2)}
-    .trust div{text-align:center;padding:6px}
-    .trust strong{display:block;font-family:'Playfair Display',serif;color:var(--gold-lt);font-size:19px;margin-bottom:4px}
-    .trust span{font-size:13px;color:#c9c1b1}
-
-    /* ABOUT */
-    .about{background:var(--paper)}
-    .about-grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center}
-    .about-text p{margin-bottom:16px;font-size:16.5px}
-    .link-arrow{color:var(--copper);font-weight:600;display:inline-block;margin-top:6px}
-    .link-arrow:hover{color:var(--gold)}
-    .about-checks{list-style:none;background:var(--paper2);border:1px solid var(--line);border-radius:16px;padding:26px 28px}
-    .about-checks li{padding:11px 0 11px 32px;position:relative;border-bottom:1px solid var(--line);font-weight:500}
-    .about-checks li:last-child{border-bottom:none}
-    .about-checks li::before{content:"✓";position:absolute;left:0;top:9px;width:22px;height:22px;border-radius:50%;
-      background:linear-gradient(100deg,var(--copper),var(--gold-lt));color:#1a1710;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
-
-    /* SERVICES */
-    .services{background:var(--paper2)}
-    .cards{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-    .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px 26px;transition:transform .18s ease,box-shadow .18s ease}
-    .card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(90,70,40,.13)}
-    .card-icon{font-size:30px;width:60px;height:60px;display:flex;align-items:center;justify-content:center;border-radius:14px;
-      background:linear-gradient(135deg,#faf3e4,#f0e4cb);margin-bottom:16px}
-    .card h3{font-size:21px;margin-bottom:8px}
-    .card p{color:var(--muted);font-size:15px}
-
-    /* HOMES */
-    .homes{background:radial-gradient(900px 500px at 80% 0%, #2a251b, var(--ink2) 60%, var(--ink));color:#f3ecdd}
-    .homes-inner{max-width:1000px;margin:0 auto}
-    .homes-sub{color:#d9d1c1;margin-top:14px;font-size:16.5px}
-    .plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:8px}
-    .plan{background:rgba(255,255,255,.04);border:1px solid rgba(235,240,174,.22);border-radius:18px;padding:30px 28px}
-    .plan:hover{border-color:var(--gold-lt)}
-    .plan-tag{display:inline-block;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#1a1710;font-weight:700;
-      background:linear-gradient(100deg,var(--copper),var(--gold-lt));padding:4px 12px;border-radius:20px;margin-bottom:14px}
-    .plan h3{color:#fff;font-size:26px}
-    .plan-spec{color:var(--gold-lt);font-weight:500;margin:6px 0 12px}
-    .plan p{color:#d9d1c1;font-size:15.5px}
-    .homes .link-arrow{color:var(--gold-lt)}
-
-    /* QUOTE */
-    .quote{background:var(--copper);color:#fff;text-align:center;padding:70px 22px}
-    .quote-mark{font-family:'Playfair Display',serif;font-size:70px;line-height:.3;opacity:.5;margin-bottom:14px}
-    .quote blockquote{font-family:'Playfair Display',serif;font-size:clamp(22px,3.2vw,30px);font-weight:500;max-width:760px;margin:0 auto}
-    .quote-by{margin-top:18px;letter-spacing:1px;opacity:.9;font-size:14px}
-
-    /* TEAM */
-    .team{background:var(--paper)}
-    .team-grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-    .member{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px 26px;text-align:center;transition:transform .18s ease,box-shadow .18s ease}
-    .member:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(90,70,40,.13)}
-    .avatar{width:82px;height:82px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;
-      font-family:'Playfair Display',serif;font-size:28px;color:#1a1710;font-weight:700;
-      background:radial-gradient(circle at 35% 30%,#f0e4cb,#d6a25c);border:2px solid var(--gold)}
-    .avatar--photo{display:block;object-fit:cover;background:none}
-    .member h3{font-size:22px}
-    .role{color:var(--copper);font-weight:600;font-size:14px;margin:4px 0 12px}
-    .member p{color:var(--muted);font-size:15px}
-
-    /* CONTACT */
-    .contact{background:var(--paper2)}
-    .contact-grid{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start}
-    .contact-info h2{font-size:clamp(28px,4vw,40px);margin-top:6px}
-    .contact-lede{margin:16px 0 24px;font-size:16.5px;color:var(--text)}
-    .contact-list{list-style:none;display:grid;gap:14px}
-    .contact-list li{display:flex;align-items:center;gap:12px;font-weight:500;font-size:16px}
-    .contact-list li span{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);font-size:17px}
-    .contact-list a:hover{color:var(--copper)}
-    .contact-form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:0 18px 46px rgba(90,70,40,.10)}
-    .field{margin-bottom:16px}
-    .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-    label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--ink)}
-    input,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:15px;background:var(--paper);color:var(--text)}
-    input:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(214,162,92,.2)}
-    .form-note{font-size:12.5px;color:var(--muted);text-align:center;margin-top:12px}
-    .form-success{margin-top:14px;padding:14px 16px;border-radius:10px;background:#eef6ea;border:1px solid #cfe6c6;color:#2f6b34;font-size:15px}
-
-    /* FOOTER */
-    .footer{background:var(--ink);color:#cfc7b6;text-align:center;padding:56px 22px 40px}
-    .footer-mark{width:88px;height:88px;display:inline-block;margin-bottom:8px}
-    .footer-mark svg{width:100%;height:100%}
-    .footer-tag{font-family:'Great Vibes',cursive;font-size:30px;color:var(--gold-lt);margin-bottom:14px}
-    .footer-lines{color:#e9e2d2;font-weight:500;margin-bottom:8px}
-    .footer-fine{font-size:12.5px;color:#8c8474}
-
-    /* RESPONSIVE */
-    @media(max-width:860px){
-      .links a:not(.nav-cta){display:none}
-      .trust{grid-template-columns:1fr 1fr}
-      .about-grid,.cards,.plan-grid,.team-grid,.contact-grid{grid-template-columns:1fr}
-      .brand-name{font-size:16px}
-      section{padding:60px 20px}
-    }
-    @media(max-width:520px){
-      .field-row{grid-template-columns:1fr}
-      .trust{grid-template-columns:1fr 1fr;gap:14px}
-    }
-  </style>
-</body>
-</html>
+  <Faq items={faqs} heading="Questions About America's Best Realty" />
+</BaseLayout>

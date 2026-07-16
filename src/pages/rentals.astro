@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LeadForm from '../components/LeadForm.astro';
+---
+<BaseLayout
+  title="Single-Family Rentals Coming Soon | America's Best Realty"
+  description="Single-family rentals in Central Arkansas are coming soon from America's Best Realty. Join the list to hear first."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Rentals', path: '/rentals' }]}
+>
+  <section class="page-hero">
+    <p class="eyebrow">Rentals</p>
+    <h1>Single-Family Rentals — Coming Soon</h1>
+    <p class="answer">America's Best Realty is adding single-family rentals in Central Arkansas. They're not live yet, but you can join the list to hear first.</p>
+  </section>
+
+  <section class="section bg-paper2">
+    <div class="prose" style="max-width:640px;margin:0 auto 32px;text-align:center">
+      <p>We're building a list of quality single-family rental homes. Want to know the moment they're ready? Add your name and we'll reach out.</p>
+    </div>
+    <div style="max-width:560px;margin:0 auto">
+      <LeadForm variant="rental" />
+    </div>
+  </section>
+</BaseLayout>

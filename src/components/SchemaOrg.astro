@@ -1,0 +1,59 @@
+---
+// JSON-LD structured data. Emits site-wide RealEstateAgent on every page,
+// WebSite on the home page, and BreadcrumbList on interior pages.
+// FAQPage schema is emitted separately by the Faq component where used.
+import { business, fullAddress } from '../data/business';
+
+interface Crumb { name: string; path: string; }
+interface Props { isHome?: boolean; breadcrumbs?: Crumb[]; }
+const { isHome = false, breadcrumbs = [] } = Astro.props;
+
+const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://americasbestproperties.org';
+
+const agent: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'RealEstateAgent',
+  '@id': `${site}/#organization`,
+  name: business.name,
+  url: `${site}/`,
+  image: `${site}/logo.svg`,
+  logo: `${site}/logo.svg`,
+  telephone: `+1${business.phoneHref.replace(/^1/, '')}`,
+  email: business.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: business.address.street,
+    addressLocality: business.address.locality,
+    addressRegion: business.address.region,
+    postalCode: business.address.postalCode,
+    addressCountry: business.address.country,
+  },
+  areaServed: business.areaServed,
+  // TODO [CONFIRM]: priceRange, openingHours, sameAs (social URLs)
+};
+
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${site}/#website`,
+  name: business.name,
+  url: `${site}/`,
+  publisher: { '@id': `${site}/#organization` },
+};
+
+const breadcrumbList = breadcrumbs.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: breadcrumbs.map((c, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: c.name,
+        item: `${site}${c.path}`,
+      })),
+    }
+  : null;
+---
+<script type="application/ld+json" set:html={JSON.stringify(agent)} />
+{isHome && <script type="application/ld+json" set:html={JSON.stringify(website)} />}
+{breadcrumbList && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbList)} />}

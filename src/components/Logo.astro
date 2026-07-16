@@ -1,0 +1,29 @@
+---
+// America's Best Realty logo mark (inline SVG so it's crisp everywhere).
+interface Props { class?: string; }
+const { class: className = '' } = Astro.props;
+---
+<span class={`brand-mark ${className}`} aria-hidden="true">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="America's Best Realty logo">
+    <defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400&display=swap');.script{font-family:'Great Vibes',cursive}.caps{font-family:'Montserrat',sans-serif;font-weight:300}</style>
+      <linearGradient id="gold" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#B87333"/><stop offset="35%" stop-color="#D6A25C"/><stop offset="60%" stop-color="#E9D693"/><stop offset="100%" stop-color="#EBF0AE"/></linearGradient>
+      <radialGradient id="bg" cx="50%" cy="42%" r="70%"><stop offset="0%" stop-color="#20201a"/><stop offset="100%" stop-color="#121210"/></radialGradient>
+    </defs>
+    <circle cx="300" cy="300" r="300" fill="url(#bg)"/>
+    <circle cx="300" cy="300" r="288" fill="none" stroke="url(#gold)" stroke-width="3"/>
+    <circle cx="300" cy="300" r="277" fill="none" stroke="url(#gold)" stroke-width="7"/>
+    <g fill="none" stroke="url(#gold)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M232 150 L300 104 L368 150"/><path d="M250 138 L250 118 L262 118 L262 130"/>
+      <path d="M244 150 L244 214 L356 214 L356 150"/><path d="M290 214 L290 176 L310 176 L310 214"/>
+      <circle cx="305" cy="196" r="2.4" fill="url(#gold)" stroke="none"/>
+      <rect x="258" y="162" width="16" height="16" rx="2"/><rect x="326" y="162" width="16" height="16" rx="2"/>
+      <rect x="258" y="190" width="16" height="16" rx="2"/><rect x="326" y="190" width="16" height="16" rx="2"/>
+      <circle cx="386" cy="150" r="15"/><path d="M386 165 L386 214"/><path d="M228 214 L398 214"/></g>
+    <g fill="url(#gold)" text-anchor="middle">
+      <text class="script" x="300" y="300" font-size="92">America's</text>
+      <text class="script" x="300" y="384" font-size="98">Best</text>
+      <text class="script" x="300" y="474" font-size="104">Realty</text></g>
+    <text class="caps" x="300" y="524" text-anchor="middle" font-size="27" letter-spacing="11" fill="url(#gold)">DREAM BIG</text>
+  </svg>
+</span>

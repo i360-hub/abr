@@ -1,0 +1,31 @@
+---
+// Accessible FAQ accordion + FAQPage JSON-LD (brief §5.2 AEO).
+interface QA { q: string; a: string; }
+interface Props { items: QA[]; heading?: string; }
+const { items, heading = 'Common Questions' } = Astro.props;
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((it) => ({
+    '@type': 'Question',
+    name: it.q,
+    acceptedAnswer: { '@type': 'Answer', text: it.a },
+  })),
+};
+---
+<section class="section bg-paper">
+  <div class="section-head">
+    <p class="kicker">FAQ</p>
+    <h2>{heading}</h2>
+  </div>
+  <div class="faq">
+    {items.map((it) => (
+      <details>
+        <summary>{it.q}</summary>
+        <p>{it.a}</p>
+      </details>
+    ))}
+  </div>
+</section>
+<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />

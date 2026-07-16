@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Faq from '../components/Faq.astro';
+
+// Divisions from brief §6.5. Detail pages (/communities/[slug]) are Phase 2;
+// cards link to /contact until those exist.
+const divisions = [
+  { name: 'Caddo Valley, Arkansas', hook: 'Arkadelphia area · I-30 access · Gateway to DeGray Lake' },
+  { name: 'New Land Tracts — Coming 2026', hook: 'Fountain Lake School District · about 3 acres · new construction' },
+  { name: 'Perryville MH Rural Development', hook: 'Between Perryville & Lake Nimrod · about 2 acres · country setting near town' },
+  { name: 'Diamondhead Subdivision', hook: 'Diamondhead, AR · gated community · golf & lake access' },
+  { name: 'Daisy Meadows Subdivision', hook: 'Lonsdale, AR · near Hot Springs Village · Fountain Lake School District' },
+  { name: 'Hidden Forest Subdivision', hook: 'near Lake Hamilton · Lake Hamilton School District' },
+];
+
+const faqs = [
+  { q: 'Do you represent buyers on new construction?', a: 'Yes. We represent your interests and review the builder\'s contract with you.' },
+  { q: 'Can I pick my own floor plan?', a: 'Often, yes. Many lots allow site-built homes with a floor plan you choose. Ask us about each community.' },
+  { q: 'When are the new 2026 land tracts available?', a: 'New tracts in the Fountain Lake School District are planned for 2026. Contact us to get on the early list.' },
+];
+---
+<BaseLayout
+  title="New Construction Homes in Central Arkansas | America's Best Realty"
+  description="New construction homes, lots, and developments in Central Arkansas. America's Best Realty represents buyers and builders from plan to closing."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'New Construction', path: '/new-construction' }]}
+>
+  <section class="page-hero">
+    <p class="eyebrow">New Construction</p>
+    <h1>New Construction Homes &amp; Developments</h1>
+    <p class="answer">America's Best Realty specializes in new construction across Central Arkansas. We represent buyers and builders on spec homes, semi-custom builds, lot sales, and full developments — and we guide you from the first plan to closing day.</p>
+  </section>
+
+  <section class="section bg-paper">
+    <div class="prose" style="max-width:780px;margin:0 auto;text-align:center">
+      <p>Building a new home should be exciting, not confusing. We work with trusted local builders and handle the moving parts: choosing a lot, reviewing the build contract, and tracking progress. Whether you want a ready-to-finish spec home or a semi-custom build, we help you make smart choices at every step.</p>
+    </div>
+  </section>
+
+  <section class="section bg-paper2">
+    <div class="section-head"><p class="kicker">Where We Build</p><h2>Featured Divisions &amp; Communities</h2></div>
+    <div class="cards">
+      {divisions.map((d) => (
+        <div class="card">
+          <h3>{d.name}</h3>
+          <p>{d.hook}</p>
+          <a class="link-arrow" href="/contact">View Community →</a>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <Faq items={faqs} heading="New Construction Questions" />
+</BaseLayout>

@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Faq from '../components/Faq.astro';
+
+// Model names from brief §6.6. Specs are [CONFIRM] — do NOT invent beds/baths/
+// sqft/price. Cards show names only with an "Ask for details" CTA until the
+// floorplans collection is populated with confirmed specs (Phase 2).
+const models = ['The Juniper', 'The Peony', 'The Jasmine', 'The Clover', 'The Farmhouse', 'Diana Marie', 'The Four-Bedroom'];
+
+const faqs = [
+  { q: 'Do you sell manufactured homes outside Central Arkansas?', a: 'Yes. We offer manufactured-home sales statewide in Arkansas.' },
+  { q: 'Can I buy the land and home together?', a: 'Yes. Ask about our land-and-home packages.' },
+  { q: 'Do you have new and used homes?', a: 'Yes, both. Availability changes, so contact us for current models.' },
+];
+---
+<BaseLayout
+  title="Manufactured Homes in Arkansas | America's Best Realty"
+  description="New and used manufactured homes, floor plans, and land-home packages across Arkansas. See options with America's Best Realty. Call 501-231-2359."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Manufactured Homes', path: '/manufactured-homes' }]}
+>
+  <section class="page-hero">
+    <p class="eyebrow">Manufactured Homes</p>
+    <h1>Manufactured Homes &amp; Floor Plans</h1>
+    <p class="answer">America's Best Realty sells new and used manufactured homes across Arkansas. We also offer land-and-home packages, so you can buy a home and the land it sits on together.</p>
+  </section>
+
+  <section class="section bg-paper">
+    <div class="prose" style="max-width:780px;margin:0 auto;text-align:center">
+      <p>A manufactured home can be a smart, affordable way to own a home. We help you compare floor plans, understand your options, and find land if you need it. New models are added over time, so ask us what's available now.</p>
+    </div>
+  </section>
+
+  <section class="section bg-paper2">
+    <div class="section-head"><p class="kicker">Floor Plans</p><h2>Popular Models</h2></div>
+    <div class="cards cols-4">
+      {models.map((m) => (
+        <div class="card">
+          <h3>{m}</h3>
+          <p>Ask us for current specs, availability, and pricing.</p>
+          <a class="link-arrow" href="/contact">See Floor Plan →</a>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <Faq items={faqs} heading="Manufactured Home Questions" />
+</BaseLayout>

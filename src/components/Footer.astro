@@ -1,0 +1,39 @@
+---
+import Logo from './Logo.astro';
+import { business, footerLinks, fullAddress } from '../data/business';
+const year = 2026;
+---
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <Logo class="footer-mark" />
+      <p class="footer-tag">Dream Big</p>
+      <p>Full-service real estate across Central Arkansas and the Hot Springs area — buy, sell, build, and manufactured homes statewide.</p>
+      <p style="margin-top:10px;color:#9a917f">Serving Central Arkansas &amp; Hot Springs</p>
+    </div>
+
+    <div class="footer-col">
+      <p class="footer-h">Explore</p>
+      <ul>
+        {footerLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <p class="footer-h">Contact</p>
+      <address class="footer-nap">
+        <strong>{business.name}</strong><br />
+        {business.address.street}<br />
+        {business.address.locality}, {business.address.region} {business.address.postalCode}<br />
+        <a href={`tel:${business.phoneHref}`}>{business.phoneDisplay}</a><br />
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+      </address>
+      <!-- TODO [CONFIRM]: social profile URLs -->
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <span>&copy; {year} {business.name}. All rights reserved. &middot; Equal Housing Opportunity</span>
+    <span><a href="/privacy">Privacy</a> &middot; Smart Site by <a href="https://impact360media.com" target="_blank" rel="noopener">Impact 360</a></span>
+  </div>
+</footer>

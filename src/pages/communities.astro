@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Community names from brief §6.8 [CONFIRM full list + details]. Detail pages
+// (/communities/[slug]) are Phase 2 — cards link to /contact until built, and
+// show names/areas only (no invented lot sizes or geo).
+const communities = [
+  { name: 'Caddo Valley', area: 'Clark County · Gateway to DeGray Lake' },
+  { name: 'Perryville MH Rural Development', area: 'Between Perryville & Lake Nimrod' },
+  { name: 'Diamondhead', area: 'Diamondhead, AR · gated · golf & lake' },
+  { name: 'Daisy Meadows', area: 'Lonsdale, AR · near Hot Springs Village' },
+  { name: 'Hidden Forest', area: 'near Lake Hamilton' },
+  { name: 'Winans Hills', area: 'Hot Springs area · patio homes' },
+  { name: 'Sunset Ridge Estates', area: 'Central Arkansas' },
+  { name: 'Springhill Farm', area: 'Central Arkansas' },
+  { name: 'Caddo Gap Ranch', area: 'Ouachita foothills' },
+];
+---
+<BaseLayout
+  title="Communities & Subdivisions in Central Arkansas | America's Best Realty"
+  description="Explore neighborhoods, subdivisions, and land divisions across Central Arkansas and Hot Springs with America's Best Realty."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Communities', path: '/communities' }]}
+>
+  <section class="page-hero">
+    <p class="eyebrow">Communities</p>
+    <h1>Communities &amp; Land Divisions</h1>
+    <p class="answer">Explore the neighborhoods, subdivisions, and land divisions we represent across Central Arkansas and the Hot Springs area.</p>
+  </section>
+
+  <section class="section bg-paper">
+    <div class="cards">
+      {communities.map((c) => (
+        <div class="card">
+          <h3>{c.name}</h3>
+          <p>{c.area}</p>
+          <a class="link-arrow" href="/contact">Ask About This Community →</a>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
