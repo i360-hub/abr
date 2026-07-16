@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import '../styles/tokens.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
@@ -56,6 +57,7 @@ const ogUrl = new URL(ogImage, Astro.site).toString();
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
   <SchemaOrg isHome={isHome} breadcrumbs={breadcrumbs} />
+  <ClientRouter />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -72,7 +74,7 @@ const ogUrl = new URL(ogImage, Astro.site).toString();
     <a class="mb-lead" href="/sellers">Get My Free Home Value</a>
   </nav>
 
-  <script is:inline>
+  <script is:inline data-astro-rerun>
     // Scroll reveals (brief §8): fade + rise once, staggered within each parent.
     // Deliberately NOT IntersectionObserver: a plain rAF-throttled position check
     // can never strand content invisible if observation fails — reveals fail open.
@@ -117,10 +119,12 @@ const ogUrl = new URL(ogImage, Astro.site).toString();
     })();
   </script>
 
-  <script is:inline>
+  <script is:inline data-astro-rerun>
     // Shared lead-form handler (all .lead-form). Uses Web3Forms when an
     // access_key is present; otherwise shows a demo success message.
     document.querySelectorAll('.lead-form').forEach((form) => {
+      if (form.dataset.bound) return;
+      form.dataset.bound = '1';
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const status = form.querySelector('.form-status');

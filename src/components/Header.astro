@@ -20,11 +20,12 @@ const isHome = path === '/';
   </nav>
 </header>
 
-<script is:inline>
+<script is:inline data-astro-rerun>
   (() => {
     const btn = document.querySelector('.nav-toggle');
     const menu = document.getElementById('nav-links');
-    if (btn && menu) {
+    if (btn && menu && !btn.dataset.bound) {
+      btn.dataset.bound = '1';
       btn.addEventListener('click', () => {
         const open = menu.classList.toggle('open');
         btn.setAttribute('aria-expanded', String(open));
@@ -32,7 +33,8 @@ const isHome = path === '/';
     }
     // Solidify the nav once the visitor scrolls (home starts translucent over the hero).
     const nav = document.querySelector('.nav');
-    if (nav) {
+    if (nav && !nav.dataset.bound) {
+      nav.dataset.bound = '1';
       const onScroll = () => nav.classList.toggle('nav--scrolled', window.scrollY > 40);
       onScroll();
       window.addEventListener('scroll', onScroll, { passive: true });

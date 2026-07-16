@@ -177,6 +177,44 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--g
 .hero-note { margin-top: 18px; font-size: 14px; color: #efe7d2; letter-spacing: .4px; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
 .hero-note a { color: var(--gold); font-weight: 600; }
 
+/* Gold shimmer sweep on the hero script (luxury detail) */
+@keyframes shimmer { 0% { background-position: 200% center; } 100% { background-position: -200% center; } }
+.hero h1.script {
+  background: linear-gradient(100deg, #efd27a 38%, #fff7d6 50%, #efd27a 62%);
+  background-size: 200% auto;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: var(--gold-script);
+  animation: fadeUp .7s ease .25s forwards, shimmer 7s linear 1.4s infinite;
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,.55)) drop-shadow(0 10px 34px rgba(0,0,0,.8));
+}
+@media (prefers-reduced-motion: reduce) { .hero h1.script { animation: none; opacity: 1; } }
+
+/* Hero video (loads behind the poster image; image remains the fallback) */
+.hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; opacity: 0; transition: opacity 1.2s ease; }
+.hero-video.playing { opacity: 1; }
+
+/* Button shine sweep */
+.btn-gold { position: relative; overflow: hidden; }
+.btn-gold::after { content: ""; position: absolute; top: 0; bottom: 0; left: -80%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); transform: skewX(-20deg); transition: left .5s ease; }
+.btn-gold:hover::after { left: 120%; }
+@media (prefers-reduced-motion: reduce) { .btn-gold::after { display: none; } }
+
+/* Areas-served marquee (slow gold ticker) */
+.marquee { overflow: hidden; background: var(--ink); border-top: 1px solid rgba(239,210,122,.14); border-bottom: 1px solid rgba(239,210,122,.14); padding: 16px 0; }
+.marquee-track { display: flex; gap: 0; width: max-content; animation: marquee 38s linear infinite; }
+.marquee span { font-family: 'Playfair Display', serif; font-size: 15px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); white-space: nowrap; padding: 0 26px; position: relative; }
+.marquee span::after { content: "·"; position: absolute; right: -6px; color: rgba(239,210,122,.5); }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+
+/* Stat band (counters) */
+.stats { background: var(--ink); color: #f3ecdd; padding: 44px 22px; }
+.stats-inner { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; text-align: center; }
+.stat .num { font-family: 'Playfair Display', serif; font-size: clamp(34px, 4.6vw, 52px); font-weight: 700; color: var(--gold); line-height: 1.1; }
+.stat .lbl { font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; color: #c9c1b1; margin-top: 4px; }
+@media (max-width: 560px) { .stats-inner { grid-template-columns: 1fr; gap: 26px; } }
+
 /* Scroll-down cue */
 .scroll-cue { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); width: 26px; height: 42px; border: 2px solid rgba(239,210,122,.6); border-radius: 14px; }
 .scroll-cue::after { content: ""; position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: var(--gold); animation: cue 1.6s ease-in-out infinite; }

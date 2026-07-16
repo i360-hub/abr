@@ -30,6 +30,9 @@ const faqs = [
   <!-- HERO -->
   <section class="hero">
     <img class="hero-bg" src="/images/hero-home.jpg" alt="Luxury craftsman home at dusk in Central Arkansas" fetchpriority="high" width="1376" height="768" />
+    <video class="hero-video" muted loop playsinline preload="none" poster="/images/hero-home.jpg" aria-hidden="true">
+      <source src="/images/hero-home.mp4" type="video/mp4" />
+    </video>
     <div class="hero-scrim"></div>
     <div class="hero-inner">
       <p class="eyebrow">Central Arkansas · Hot Springs</p>
@@ -53,6 +56,26 @@ const faqs = [
     <div><strong>Central Arkansas</strong><span>Bryant · Hot Springs</span></div>
     <div><strong>Buy · Sell · Build</strong><span>Homes, land &amp; new builds</span></div>
     <div><strong>Faith &amp; Family</strong><span>The heart of our work</span></div>
+  </section>
+
+  <!-- AREAS TICKER -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      {[0, 1].map(() => (
+        <>
+          <span>Bryant</span><span>Hot Springs</span><span>Arkadelphia</span><span>Caddo Valley</span><span>Perryville</span><span>Diamondhead</span><span>Lonsdale</span><span>Hot Springs Village</span><span>Fountain Lake</span><span>Statewide Manufactured Homes</span>
+        </>
+      ))}
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="stats-inner">
+      <div class="stat"><div class="num" data-count="9">0</div><div class="lbl">Communities Represented</div></div>
+      <div class="stat"><div class="num" data-count="7">0</div><div class="lbl">Floor Plans Offered</div></div>
+      <div class="stat"><div class="num">Statewide</div><div class="lbl">Manufactured-Home Sales</div></div>
+    </div>
   </section>
 
   <!-- WHAT WE DO -->
@@ -131,5 +154,56 @@ const faqs = [
     <p style="text-align:center;margin-top:28px"><a class="btn btn-outline" href="/communities">See All Communities</a></p>
   </section>
 
+  <!-- TESTIMONIAL -->
+  <section class="quote">
+    <p class="mark" aria-hidden="true">“</p>
+    <blockquote>They helped us sell our house and find a new one. It was so easy. They really care about people.</blockquote>
+    <p class="by">— A HAPPY HOME SELLER</p>
+  </section>
+
   <Faq items={faqs} heading="Questions About America's Best Realty" />
+
+  <script is:inline data-astro-rerun>
+    // Hero video: fade in only when it can actually play (desktop, no reduced motion).
+    (() => {
+      const v = document.querySelector('.hero-video');
+      if (!v || v.dataset.bound) return;
+      v.dataset.bound = '1';
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (window.innerWidth < 861) return; // keep mobile light — the photo + Ken Burns carries it
+      // play() alone triggers loading with preload="none"; calling load() first aborts play().
+      // The 'playing' event (not just the promise) flips the fade so the poster
+      // only yields once frames are truly rendering.
+      v.addEventListener('playing', () => v.classList.add('playing'), { once: true });
+      v.play().catch(() => {});
+    })();
+    // Stat counters: count up once when the band is in view (simple poll — cheap,
+    // deterministic, self-terminating).
+    (() => {
+      const nums = [...document.querySelectorAll('.stat .num[data-count]')].filter((n) => !n.dataset.bound);
+      if (!nums.length) return;
+      nums.forEach((n) => (n.dataset.bound = '1'));
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const timer = setInterval(() => {
+        const band = document.querySelector('.stats');
+        if (!band) { clearInterval(timer); return; }
+        const r = band.getBoundingClientRect();
+        if (r.top > window.innerHeight * 0.95 || r.bottom < 0) return;
+        clearInterval(timer);
+        nums.forEach((n) => {
+          const target = +n.dataset.count;
+          if (reduce) { n.textContent = String(target); return; }
+          const t0 = performance.now();
+          const tick = (t) => {
+            const p = Math.min((t - t0) / 1200, 1);
+            n.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+          // Failsafe: if frames are throttled (hidden tab), land on the real number.
+          setTimeout(() => { n.textContent = String(target); }, 2500);
+        });
+      }, 250);
+    })();
+  </script>
 </BaseLayout>
