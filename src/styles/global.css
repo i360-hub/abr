@@ -235,9 +235,9 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--g
 
 /* Interior page header — same photo, heavier scrim so text stays crisp */
 .page-hero { position: relative; color: #f3ecdd; text-align: center; padding: 84px 22px 68px; overflow: hidden; background: var(--ink); isolation: isolate; }
-.page-hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url('/images/hero-home.jpg') center 55% / cover no-repeat; }
-.page-hero--kitchen::before { background-image: url('/images/hero-kitchen.jpg'); }
-.page-hero--lake::before { background-image: url('/images/hero-lake.jpg'); }
+.page-hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url('/images/hero-home.webp') center 55% / cover no-repeat; }
+.page-hero--kitchen::before { background-image: url('/images/hero-kitchen.webp'); }
+.page-hero--lake::before { background-image: url('/images/hero-lake.webp'); }
 .page-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(8, 7, 6, .80), rgba(8, 7, 6, .88)); }
 .page-hero .eyebrow { margin-bottom: 10px; }
 .page-hero h1 { color: #fff; font-size: clamp(30px, 5vw, 48px); font-weight: 600; text-shadow: 0 3px 20px rgba(0, 0, 0, .6); }
@@ -285,7 +285,7 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--g
 
 /* CTA band — image-backed, cinematic */
 .cta-band { position: relative; color: #f3ecdd; text-align: center; padding: 96px 22px; overflow: hidden; background: var(--ink); isolation: isolate; }
-.cta-band::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url('/images/cta-porch.jpg') center 45% / cover no-repeat; }
+.cta-band::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url('/images/cta-porch.webp') center 45% / cover no-repeat; }
 .cta-band::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(8,7,6,.78), rgba(8,7,6,.66) 50%, rgba(8,7,6,.82)); }
 .cta-band h2 { color: #fff; font-size: clamp(26px, 3.6vw, 38px); text-shadow: 0 3px 18px rgba(0,0,0,.6); }
 .cta-band p { color: #ece3cf; max-width: 560px; margin: 14px auto 26px; font-size: 16.5px; text-shadow: 0 2px 12px rgba(0,0,0,.7); }

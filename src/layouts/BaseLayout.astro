@@ -1,5 +1,14 @@
 ---
 import { ClientRouter } from 'astro:transitions';
+// Self-hosted fonts (brief §4.2) — no render-blocking Google Fonts requests.
+import '@fontsource/poppins/300.css';
+import '@fontsource/poppins/400.css';
+import '@fontsource/poppins/500.css';
+import '@fontsource/poppins/600.css';
+import '@fontsource/playfair-display/500.css';
+import '@fontsource/playfair-display/600.css';
+import '@fontsource/playfair-display/700.css';
+import '@fontsource/great-vibes/400.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
@@ -51,10 +60,6 @@ const ogUrl = new URL(ogImage, Astro.site).toString();
   <meta name="twitter:image" content={ogUrl} />
 
   <link rel="icon" href="/logo.svg" />
-  <!-- TODO: self-host fonts via @fontsource for speed/privacy (brief §4.2). -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
   <SchemaOrg isHome={isHome} breadcrumbs={breadcrumbs} />
   <ClientRouter />
