@@ -6,7 +6,8 @@
   --ink2: #141312;
   --ink3: #1d1b18;
   --gold: #efd27a;       /* brand gold (their exact) — accents on dark, display */
-  --gold-deep: #c99a2e;  /* gold text on white (AA) + gradient dark stop */
+  --gold-deep: #c99a2e;  /* gradient dark stop + gold fills (NOT small text on light) */
+  --gold-text: #8a6a1a;  /* gold TEXT on white/light — AA 4.5:1+ verified */
   --gold-lt: #fcf3a4;    /* pale gold — gradient end, accents on dark */
   --gold-script: #efd27a;
   --brown: #463939;      /* warm dark — body text + text on gold */
